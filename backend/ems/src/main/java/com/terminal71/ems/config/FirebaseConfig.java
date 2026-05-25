@@ -10,6 +10,7 @@ import org.springframework.core.io.ClassPathResource;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
+import com.google.firebase.database.FirebaseDatabase;
 
 import jakarta.annotation.PostConstruct;
 
@@ -42,5 +43,10 @@ public class FirebaseConfig {
         } catch (Exception e) {
             log.warn("Failed to initialize Firebase SDK, continuing without it", e);
         }
+    }
+
+    @org.springframework.context.annotation.Bean
+    public FirebaseDatabase firebaseDatabase() {
+        return FirebaseDatabase.getInstance();
     }
 }

@@ -6,11 +6,11 @@ import { getDatabase } from "firebase/database";
 const firebaseConfig = {
   apiKey: "YOUR_KEY",
   authDomain: "YOUR_DOMAIN",
-  projectId: "terminal71-ems",
+  projectId: "YOUR_ID",
   storageBucket: "YOUR_BUCKET",
   messagingSenderId: "YOUR_SENDER",
   appId: "YOUR_APP_ID",
-  databaseURL: "https://terminal71-ems.firebaseio.com" // Realtime Database URL
+  databaseURL: "https://YOUR_PROJECT_ID.firebaseio.com" // Add this for Realtime Database
 };
 
 const app = initializeApp(firebaseConfig);
