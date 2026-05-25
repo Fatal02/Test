@@ -21,7 +21,7 @@ public class FirebaseConfig {
     @PostConstruct
     public void initialize() {
         try {
-            ClassPathResource res = new ClassPathResource("firebase-service-account.json");
+            ClassPathResource res = new ClassPathResource("terminal71-ems-firebase-adminsdk-fbsvc-284681596a.json");
             if (!res.exists()) {
                 log.warn("Firebase service account not found on classpath; skipping Firebase initialization");
                 return;
@@ -30,11 +30,12 @@ public class FirebaseConfig {
             try (InputStream serviceAccount = res.getInputStream()) {
                 FirebaseOptions options = FirebaseOptions.builder()
                         .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                        .setDatabaseUrl("https://terminal71-ems.firebaseio.com")
                         .build();
 
                 if (FirebaseApp.getApps().isEmpty()) {
                     FirebaseApp.initializeApp(options);
-                    log.info("Firebase initialized from classpath service account");
+                    log.info("Firebase initialized from classpath service account with Realtime Database");
                 }
             }
 
